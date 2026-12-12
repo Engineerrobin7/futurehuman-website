@@ -1,0 +1,525 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Futurehuman design tokens
+   White-smoke base sampled from Littlebird.ai:
+   rgb(255, 253, 245) (#fffdf5) — preserved across the site and
+   all meetings motion graphics per the client PDF.
+------------------------------------------------------------------- */
+:root {
+  --smoke: #fffdf5;
+  --smoke-deep: #f4edd9;
+  --smoke-soft: #faf7ec;
+  --card: #fffef9;
+  --ink: #1b1c15;
+  --ink-soft: #56554a;
+  --ink-faint: #7d7c70;
+  --line: rgba(27, 28, 21, 0.12);
+  --line-soft: rgba(27, 28, 21, 0.07);
+  --moss: #0d5c3f;
+  --moss-2: #1f6f51;
+  --moss-wash: #e3eee7;
+  --plum: #3f3179;
+  --plum-mid: #5e3880;
+  --clay: #9e2a3b;
+  --clay-wash: #f6e4e6;
+  --amber: #e6b35c;
+  --amber-wash: #f7ecd3;
+  --cream: #fffaeb;
+  --cream-soft: rgba(255, 250, 235, 0.74);
+  --cream-line: rgba(255, 250, 235, 0.18);
+  --shadow-soft:
+    0 2px 4px rgba(27, 28, 21, 0.03), 0 24px 60px -32px rgba(27, 28, 21, 0.18);
+  --shadow-lift:
+    0 6px 20px rgba(27, 28, 21, 0.05), 0 40px 90px -36px rgba(27, 28, 21, 0.24);
+  --nav-height: 64px;
+}
+
+@theme inline {
+  --color-smoke: var(--smoke);
+  --color-smoke-deep: var(--smoke-deep);
+  --color-smoke-soft: var(--smoke-soft);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-moss: var(--moss);
+  --color-moss-2: var(--moss-2);
+  --color-moss-wash: var(--moss-wash);
+  --color-plum: var(--plum);
+  --color-clay: var(--clay);
+  --color-clay-wash: var(--clay-wash);
+  --color-amber: var(--amber);
+  --color-amber-wash: var(--amber-wash);
+  --color-cream: var(--cream);
+  --color-cream-soft: var(--cream-soft);
+  --color-cream-line: var(--cream-line);
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--smoke);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--cream);
+  outline-offset: 4px;
+}
+
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+/* ------------------------------------------------------------------
+   Shared layout & Littlebird typography proportions
+------------------------------------------------------------------- */
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.wrap-wide {
+  width: 100%;
+  max-width: 1408px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.section-tight {
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.on-dark .eyebrow,
+.eyebrow-light {
+  color: rgba(255, 250, 235, 0.68);
+}
+
+.on-dark .eyebrow::before,
+.eyebrow-light::before {
+  background: var(--amber);
+  opacity: 1;
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.6vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.lede {
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  letter-spacing: -0.008em;
+}
+
+.mono-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings:
+    "tnum" 1,
+    "lnum" 1;
+}
+
+/* ------------------------------------------------------------------
+   Surfaces matching Littlebird's frosted window frames
+------------------------------------------------------------------- */
+.app-window-outer {
+  border-radius: 24px;
+  padding: 6px;
+  background: rgba(255, 253, 245, 0.78);
+  border: 1px solid rgba(255, 253, 245, 0.9);
+  box-shadow:
+    0 30px 90px -28px rgba(27, 28, 21, 0.25),
+    0 4px 16px rgba(27, 28, 21, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.app-window-inner {
+  border-radius: 18px;
+  background: var(--smoke);
+  border: 1px solid rgba(27, 28, 21, 0.11);
+  overflow: hidden;
+}
+
+.panel-chrome {
+  background: var(--smoke);
+  border: 1px solid rgba(27, 28, 21, 0.12);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lift);
+}
+
+.scenic-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: clamp(1.25rem, 3.2vw, 2.75rem);
+}
+
+.hairline {
+  border-top: 1px solid var(--line);
+}
+
+.on-dark .hairline {
+  border-color: var(--cream-line);
+}
+
+/* ------------------------------------------------------------------
+   Buttons and links
+------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  padding: 0.85rem 1.35rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--cream);
+  border: 1px solid var(--ink);
+  box-shadow: 0 10px 24px -14px rgba(27, 28, 21, 0.65);
+}
+
+.btn-primary:hover {
+  background: #2f3026;
+  border-color: #2f3026;
+}
+
+.btn-outline {
+  background: rgba(255, 253, 245, 0.85);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-outline:hover {
+  background: #fffef9;
+  border-color: rgba(27, 28, 21, 0.28);
+}
+
+.btn-icon {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transition: transform 0.2s ease;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(27, 28, 21, 0.35);
+  padding-bottom: 2px;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    gap 0.2s ease;
+}
+
+.link-arrow:hover {
+  color: var(--moss);
+  border-color: var(--moss);
+  gap: 0.75rem;
+}
+
+.on-dark .link-arrow {
+  color: var(--cream);
+  border-color: rgba(255, 250, 235, 0.4);
+}
+
+.on-dark .link-arrow:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+/* ------------------------------------------------------------------
+   Littlebird-like atmospheric transitions & animations
+------------------------------------------------------------------- */
+.context-purple-section {
+  background: linear-gradient(
+    180deg,
+    #3f3179 0%,
+    #3f3179 72%,
+    #5e3880 82%,
+    #924982 90%,
+    #cb6f75 96%,
+    #eaa167 100%
+  );
+}
+
+.memory-sunset-section {
+  background: linear-gradient(
+    180deg,
+    #eaa167 0%,
+    #f1b77d 18%,
+    #f7d2a8 42%,
+    #fcf0dc 68%,
+    var(--smoke) 100%
+  );
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-host:hover .animate-marquee,
+.marquee-host:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-float {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-soft 8.5s ease-in-out infinite;
+  animation-delay: -2.5s;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  transform: translateY(-160%);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-float,
+  .animate-float-delayed,
+  .animate-pulse-soft,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+
+  .reveal-motion {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .btn,
+  .link-arrow,
+  .btn-icon {
+    transition: none !important;
+  }
+}
